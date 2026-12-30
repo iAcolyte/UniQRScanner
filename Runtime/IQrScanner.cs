@@ -34,7 +34,15 @@ namespace UniQRScanner {
         public string? Text { get; }
         public QrDeepLink? DeepLink { get; }
 
-        internal QrScanResult(QrScanStatus status, string? text = null, QrDeepLink? link = null) {
+        public QrPosition? Position { get; }
+        public QrGeometry? Geometry { get; }
+        public bool HasPose => Geometry.HasValue;
+        public Pose Pose => Geometry?.Pose ?? Pose.identity;
+        public Vector2 Size => Geometry?.Size ?? Vector2.zero;
+
+        internal QrScanResult(QrScanStatus status, string? text = null, QrDeepLink? link = null, QrPosition? position = null, QrGeometry? geometry = null) {
+            Geometry = geometry;
+            Position = position;
             Status = status;
             Text = text;
             DeepLink = link;

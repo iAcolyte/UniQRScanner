@@ -8,8 +8,8 @@
 #define UQR_API __attribute__((visibility("default")))
 #endif
 
-extern "C" UQR_API int uqr_decode(const uint8_t* data, int length, int width, int height,
-                                  int stride, char* output, int capacity, int* written) noexcept
+extern "C" UQR_API int uqr_decode_position(const uint8_t* data, int length, int width, int height,
+                                  int stride, char* output, int capacity, int* written, int32_t* points) noexcept
 {
     if (!data || !written || !output || width <= 0 || height <= 0 || stride < width ||
         capacity <= 0 || int64_t(stride) * height > length)
@@ -27,8 +27,21 @@ extern "C" UQR_API int uqr_decode(const uint8_t* data, int length, int width, in
         if (text.size() > static_cast<size_t>(capacity)) return -2;
         std::memcpy(output, text.data(), text.size());
         *written = static_cast<int>(text.size());
+        if (points) {
+            const auto& position = codes.front().position();
+            for (int i = 0; i < 4; ++i) {
+                points[2 * i] = position[i].x;
+                points[2 * i + 1] = position[i].y;
+            }
+        }
         return 1;
     } catch (...) {
         return -3;
     }
+}
+
+extern "C" UQR_API int uqr_decode(const uint8_t* data, int length, int width, int height,
+                                  int stride, char* output, int capacity, int* written) noexcept
+{
+    return uqr_decode_position(data, length, width, height, stride, output, capacity, written, nullptr);
 }
