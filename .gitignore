@@ -1,0 +1,26 @@
+# Local editor and OS files
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local native builds and CMake configuration
+/Native~/build/
+/Native~/build-*/
+/Native~/cmake-build-*/
+/Native~/out/
+/Native~/CMakeUserPresets.json
+/Native~/CMakeFiles/
+/Native~/CMakeCache.txt
+/Native~/cmake_install.cmake
+/Native~/build.ninja
+/Native~/.ninja_*
+/Native~/compile_commands.json
+
+# Debug symbols beside packaged native plugins
+/Runtime/Plugins/**/*.pdb
+/Runtime/Plugins/**/*.pdb.meta

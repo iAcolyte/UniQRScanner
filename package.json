@@ -1,0 +1,25 @@
+{
+  "unity": "6000.3",
+  "displayName": "UniQRScanner",
+  "description": "Scan QR codes from grayscale frames on a worker thread. Read raw text or filter deep links by scheme, version and route.",
+  "keywords": [
+    "qr",
+    "scanner",
+    "decoder",
+    "zxing",
+    "deep-link"
+  ],
+  "author": {
+    "name": "Aleksandr Gorozhankin",
+    "url": "https://github.com/iAcolyte"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iAcolyte/UniQRScanner.git"
+  },
+  "documentationUrl": "https://github.com/iAcolyte/UniQRScanner#readme",
+  "licensesUrl": "https://github.com/iAcolyte/UniQRScanner/blob/main/LICENSE.md",
+  "license": "MIT",
+  "version": "0.1.0",
+  "name": "com.iacolyte.uniqrscanner"
+}
